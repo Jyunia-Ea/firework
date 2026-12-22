@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>指尖烟花 · Hand Fireworks</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdmirror.com/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import { HandLandmarker, FilesetResolver }
+      from "https://cdn.jsdmirror.com/npm/@mediapipe/tasks-vision@0.10.3/vision_bundle.mjs";
+    window.__MP = { HandLandmarker, FilesetResolver };
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="camera-container">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay-canvas"></canvas>
+    </div>
+
+    <canvas id="three-canvas"></canvas>
+
+    <div id="hud">
+      <div id="hud-gesture">手势：—</div>
+      <div id="hud-status">状态：待机</div>
+      <div id="hud-fps">FPS：—</div>
+      <div id="hud-particles">粒子：0</div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-pause">暂停</button>
+      <button id="btn-clear">清空</button>
+      <button id="btn-quality">画质：高</button>
+      <button id="btn-overlay">隐藏关键点</button>
+    </div>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>正在加载模型与摄像头…</p>
+    </div>
+    <div id="error-toast" class="hidden"></div>
+
+    <div id="mouse-hint">无摄像头？点击画面任意位置触发烟花</div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
