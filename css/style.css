@@ -1,0 +1,147 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #05060a;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  color: #e8e8f0;
+  user-select: none;
+}
+
+#app { position: relative; width: 100vw; height: 100vh; }
+
+#camera-container {
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 240px; height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  z-index: 10;
+  background: #000;
+}
+
+#video, #overlay-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* 镜像 */
+}
+
+#overlay-canvas { pointer-events: none; }
+
+#three-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(10, 12, 20, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  z-index: 10;
+  min-width: 160px;
+}
+
+#hud div { display: flex; justify-content: space-between; gap: 16px; }
+#hud-gesture { color: #7df9ff; font-weight: 600; }
+#hud-status { color: #ffd166; }
+
+#controls {
+  position: absolute;
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#controls button {
+  background: rgba(20, 24, 36, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #e8e8f0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#controls button:hover {
+  background: rgba(40, 48, 70, 0.9);
+  border-color: rgba(125, 249, 255, 0.5);
+}
+
+#controls button.active {
+  background: rgba(125, 249, 255, 0.2);
+  border-color: #7df9ff;
+  color: #7df9ff;
+}
+
+#loading {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 20;
+  background: rgba(10, 12, 20, 0.9);
+  padding: 32px 48px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid rgba(125, 249, 255, 0.2);
+  border-top-color: #7df9ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#error-toast {
+  position: absolute;
+  bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(180, 40, 40, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 30;
+  max-width: 80vw;
+  text-align: center;
+}
+
+#error-toast.hidden { display: none; }
+
+#mouse-hint {
+  position: absolute;
+  bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  z-index: 9;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  #camera-container { width: 140px; height: 105px; }
+  #hud { font-size: 11px; padding: 8px 12px; min-width: 120px; }
+  #controls button { padding: 6px 10px; font-size: 12px; }
+}
